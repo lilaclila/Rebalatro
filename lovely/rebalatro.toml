@@ -70,20 +70,42 @@ payload = '''
 '''
 match_indent = true
 
-# changes hook to 3 cards discarded
+# changes hook to 3 cards discarded and ignores un-debuffed Stone cards
 [[patches]] 
 [patches.pattern]
 target = "blind.lua"
 pattern = '''
+            local _cards = {}
+            for k, v in ipairs(G.hand.cards) do
+                _cards[#_cards+1] = v
+            end
             for i = 1, 2 do
                 if G.hand.cards[i] then 
                     local selected_card, card_key = pseudorandom_element(_cards, pseudoseed('hook'))
+                    G.hand:add_to_highlighted(selected_card, true)
+                    table.remove(_cards, card_key)
+                    any_selected = true
+                    play_sound('card1', 1)
+                end
+            end
 '''
 position = "at"
 payload = '''
+            local _cards = {}
+            for k, v in ipairs(G.hand.cards) do
+                if v.ability.effect ~= 'Stone Card' or v.debuff then
+                    _cards[#_cards+1] = v
+                end
+            end
             for i = 1, 3 do
-                if G.hand.cards[i] then 
+                if G.hand.cards[i] and #_cards > 0 then 
                     local selected_card, card_key = pseudorandom_element(_cards, pseudoseed('hook'))
+                    G.hand:add_to_highlighted(selected_card, true)
+                    table.remove(_cards, card_key)
+                    any_selected = true
+                    play_sound('card1', 1)
+                end
+            end
 '''
 match_indent = true
 
