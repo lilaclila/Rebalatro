@@ -425,29 +425,8 @@ SMODS.Joker:take_ownership('j_ring_master', {
     end,
     calculate = function(self, card, context)
         if context.modify_weights and context.pool then
-            for _, weight_table in ipairs(context.pool) do
-                local item_key = weight_table.key
-                local owned = false
-                
-                if G.jokers and G.jokers.cards then
-                    for _, held_card in ipairs(G.jokers.cards) do
-                        if held_card.config.center.key == item_key then
-                            owned = true
-                            break
-                        end
-                    end
-                end
-                
-                if not owned and G.consumeables and G.consumeables.cards then
-                    for _, held_card in ipairs(G.consumeables.cards) do
-                        if held_card.config.center.key == item_key then
-                            owned = true
-                            break
-                        end
-                    end
-                end
-                
-                if owned then
+            for _, weight_table in ipairs(context.pool) do		
+				if next(SMODS.find_card(weight_table.key)) then
                     if not weight_table.showman_base_weight then
                         weight_table.showman_base_weight = weight_table.weight
                         weight_table.weight = weight_table.weight + (weight_table.showman_base_weight * 3)
@@ -465,16 +444,7 @@ function SMODS.showman(card_key)
     if SMODS.create_card_allow_duplicates or SMODS.poll_object_allow_duplicates then return true end
     if next(SMODS.find_card('j_ring_master')) then
         -- check if in possession
-        if G.jokers and G.jokers.cards then
-            for _, held_card in ipairs(G.jokers.cards) do
-                if held_card.config.center.key == card_key then return true end
-            end
-        end
-        if G.consumeables and G.consumeables.cards then
-            for _, held_card in ipairs(G.consumeables.cards) do
-                if held_card.config.center.key == card_key then return true end
-            end
-        end
+		if next(SMODS.find_card(card_key)) then return true end
         return false -- so showman doesnt allow duplicates of things you dont own
     end
     return false
