@@ -399,7 +399,7 @@ SMODS.Joker:take_ownership('j_ring_master', {
         name = 'Showman',
         text = {
             "{C:attention}Jokers{} and {C:attention}consumable{}",
-            "cards in your posession may",
+            "cards in your possession may",
             "appear multiple times, and",
 	    "appear {C:attention}4X{} more frequently"
         }
