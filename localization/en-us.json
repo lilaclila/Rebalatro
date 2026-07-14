@@ -1,14 +1,6 @@
 {
     "descriptions": {
         "Back": {
-            "b_black": {
-                "name": "Black Deck",
-                "text": [
-                    "{C:attention}+1{} Joker slot",
-                    "{C:blue}-1{} hand",
-                    "every round"
-                ]
-            },
             "b_nebula": {
                 "text": [
                     "Open a free {C:planet}Mega Celestial{}",
@@ -183,21 +175,18 @@
                     "{C:inactive}(Currently {C:chips}+#3#{C:inactive} Chips)"
                 ]
             },
-            "j_lucky_cat": {
-                "name": "Lucky Cat",
-                "text": [
-                    "This Joker gains {X:mult,C:white} X#1# {} Mult",
-                    "every time a {C:attention}Lucky{}",
-                    "card successfully",
-                    "triggers",
-                    "{C:inactive}(Currently {X:mult,C:white} X#2# {C:inactive} Mult)"
-                ]
-            },
             "j_splash": {
                 "name": "Splash",
                 "text": [
                     "All {C:attention}played cards",
                     "will score"
+                ]
+            },
+            "j_showman": {
+                "text": [
+                    "{C:attention}Jokers{} and {C:attention}Consumables{}",
+                    "you already own appear",
+                    "{C:attention}4X{} more frequently"
                 ]
             }
         },
@@ -225,34 +214,30 @@
             },
             "v_planet_merchant": {
                 "text": [
-                    "{C:planet}Planet{} cards appear",
-                    "{C:attention}2X{} more frequently",
-                    "in the shop,",
-                    "{C:money}-$1{} {C:planet}Planet{} & {C:planet}Celestial{} cost"
+                    "{C:planet}Planet{} cards cost {C:money}$1{} less",
+                    "and appear {C:attention}2X{} more",
+                    "frequently in the shop"
                 ]
             },
             "v_planet_tycoon": {
                 "text": [
-                    "{C:planet}Planet{} cards appear",
-                    "{C:attention}4X{} more frequently",
-                    "in the shop,",
-                    "{C:money}-$1{} {C:planet}Planet{} & {C:planet}Celestial{} cost"
+                    "{C:planet}Planet{} cards cost {C:money}$1{} less",
+                    "and appear {C:attention}4X{} more",
+                    "frequently in the shop"
                 ]
             },
             "v_tarot_merchant": {
                 "text": [
-                    "{C:tarot}Tarot{} cards appear",
-                    "{C:attention}2X{} more frequently",
-                    "in the shop,",
-                    "{C:money}-$1{} {C:tarot}Tarot{} & {C:tarot}Arcana{} cost"
+                    "{C:tarot}Tarot{} cards cost {C:money}$1{} less",
+                    "and appear {C:attention}2X{} more",
+                    "frequently in the shop"
                 ]
             },
             "v_tarot_tycoon": {
                 "text": [
-                    "{C:tarot}Tarot{} cards appear",
-                    "{C:attention}4X{} more frequently",
-                    "in the shop,",
-                    "{C:money}-{} {C:tarot}Tarot{} & {C:tarot}Arcana{} cost"
+                    "{C:tarot}Tarot{} cards cost {C:money}$1{} less",
+                    "and appear {C:attention}4X{} more",
+                    "frequently in the shop"
                 ]
             },
             "v_hone": {
@@ -301,7 +286,6 @@
             "stake_blue": {
                 "text": [
                     "Starting at {C:attention}Ante 5{}:",
-                    "{C:attention}Small Blind{} is replaced with {C:attention}Big Blind{}",
                     "{C:attention}Big Blind{} is replaced with a {C:attention}Boss Blind{}",
                     "{s:0.8}Applies all previous Stakes{}"
                 ]
@@ -400,18 +384,6 @@
                     "draw at most 3 cards"
                 ]
             },
-            "bl_needle": {
-                "name": "The Needle",
-                "text": [
-                    "Play only 1 hand"
-                ]
-            },
-            "bl_water": {
-                "name": "The Water",
-                "text": [
-                    "Start with 0 discards"
-                ]
-            },
             "bl_hook": {
                 "name": "The Hook",
                 "text": [
@@ -453,8 +425,8 @@
             "bl_final_bell": {
                 "name": "Cerulean Bell",
                 "text": [
-                    "1 card is always selected",
-                    "Selected card is removed",
+                    "1 card is always selected,",
+                    "1 card is removed",
                     "from the played hand"
                 ]
             }

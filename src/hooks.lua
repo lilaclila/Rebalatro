@@ -44,7 +44,7 @@ function Game:start_run(args)
         if (self.GAME.stake or 1) >= 5 then
             if sp and not sp.rebal_blue_applied then
                 sp.rebal_blue_applied = true
-                -- vanilla is -1 discard here, +1 to restore it to the new base
+                -- vanilla is -1 discard, +1 to restore it to new base
                 sp.discards = (sp.discards or 0) + 1
                 if rr then
                     rr.discards = (rr.discards or 0) + 1
@@ -52,6 +52,13 @@ function Game:start_run(args)
                         self.GAME.current_round.discards_left = rr.discards
                     end
                 end
+            end
+        end
+
+        -- ante scaling fix
+        if (self.GAME.stake or 1) < 5 then
+            if self.GAME.modifiers.scaling == 2 and self.GAME.starting_params.ante_scaling == 1 then
+                self.GAME.modifiers.scaling = 1
             end
         end
     end
@@ -84,6 +91,30 @@ function Game:update(dt)
             if G.GAME.smods_dynamic_ui_hide then
                 G.GAME.modifiers.no_interest = nil
                 G.GAME.smods_dynamic_ui_hide = false
+            end
+        end
+    end
+
+    if G.GAME and G.GAME.round_resets and G.GAME.round_resets.ante then
+        if (G.GAME.stake or 1) < 5 then
+            if G.GAME.modifiers.scaling == 2 and G.GAME.starting_params and G.GAME.starting_params.ante_scaling == 1 then
+                G.GAME.modifiers.scaling = 1
+            end
+        end
+
+        if G.GAME.round_resets.ante % 8 == 0 then
+            local current_big = G.GAME.round_resets.blind_choices and G.GAME.round_resets.blind_choices.Big
+            local is_showdown = current_big and G.P_BLINDS[current_big] and G.P_BLINDS[current_big].boss and G.P_BLINDS[current_big].boss.showdown
+            if current_big == 'bl_big' or not is_showdown then
+                local showdowns = {}
+                for k, v in pairs(G.P_BLINDS) do
+                    if v.boss and v.boss.showdown then
+                        table.insert(showdowns, k)
+                    end
+                end
+                if #showdowns > 0 then
+                    G.GAME.round_resets.blind_choices.Big = pseudorandom_element(showdowns, pseudoseed('showdown_big'))
+                end
             end
         end
     end
@@ -220,14 +251,16 @@ if Card and Card.set_cost then
         local key = self.config and self.config.center and self.config.center.key
         
         local planet_discount = 0
-        if uv.v_planet_tycoon then planet_discount = 2 elseif uv.v_planet_merchant then planet_discount = 1 end
-        if planet_discount > 0 and (set == 'Planet' or (key and string.find(key, 'celestial'))) then
+        if uv.v_planet_tycoon then planet_discount = planet_discount + 1 end
+        if uv.v_planet_merchant then planet_discount = planet_discount + 1 end
+        if planet_discount > 0 and set == 'Planet' then
             self.cost = math.max(0, (self.cost or 0) - planet_discount)
         end
         
         local tarot_discount = 0
-        if uv.v_tarot_tycoon then tarot_discount = 2 elseif uv.v_tarot_merchant then tarot_discount = 1 end
-        if tarot_discount > 0 and (set == 'Tarot' or (key and string.find(key, 'arcana'))) then
+        if uv.v_tarot_tycoon then tarot_discount = tarot_discount + 1 end
+        if uv.v_tarot_merchant then tarot_discount = tarot_discount + 1 end
+        if tarot_discount > 0 and set == 'Tarot' then
             self.cost = math.max(0, (self.cost or 0) - tarot_discount)
         end
         

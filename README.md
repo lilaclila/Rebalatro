@@ -3,7 +3,7 @@
 
 
 
-Here is a list of all the changes (that i remember) I have made to vanilla content in this mod;
+Here is a list of all the changes I have made in this mod (that i remember);
 
 
 
@@ -22,7 +22,7 @@ Here is a list of all the changes (that i remember) I have made to vanilla conte
 **Stakes:**
 
 * Perishable jokers now also sell for their cost after perishing
-* Blue stake - Starting at Ante 5: Big Blind is replaced with a Boss Blind, Small Blind is replaced with a Big Blind. Ante 8 has a Big Blind, Boss Blind, and a Showdown blind.
+* Blue stake - Starting at Ante 5: Big Blind is replaced with a Boss Blind. Boss Blinds in the Big Blind slot have 0.75x their usual required chips. every 8th ante has 2 Showdown blinds.
 * Red stake - all blind rewards are reduced by $1, was no Small Blind reward
 
 
@@ -30,6 +30,7 @@ Here is a list of all the changes (that i remember) I have made to vanilla conte
 **Jokers:**
 
 * Yorick - requires 51 discards to scale, instead of 23
+* Showman - now only allows duplicates of jokers and consumeables in your possession, and those cards appear 4X more often (showman stacks additively)
 * Hiker - +7 Chips, was +5
 * Throwback - scales based on Tags gained, rather than Blinds skipped
 * Flower Pot - triggers if there are 3 or more unique suits among all scoring cards, instead of all 4
@@ -130,7 +131,7 @@ Here is a list of all the changes (that i remember) I have made to vanilla conte
 * Ethereal Tag - Now opens a free Jumbo Spectral Pack
 * Uncommon, Rare, Polychrome, Negative, Holographic, and Foil Tag - The Joker spawned by these tags will now be stickerless (no Eternal, Rental, or Perishable)
 * Polychrome, Negative, Holographic, and Foil Tag - also be applies to Jokers in Buffoon packs
-* Investment Tag - Now $20, was $25
-* Only the follow vouchers can appear in Ante 1: Voucher, Coupon, Uncommon, Rare, Polychrome, Foil, Holographic, Investment, Economy
+* Investment Tag - Now $20, was $25. cannot appear after ante 2
+* Only the following tags can appear before Ante 2: Voucher, Coupon, Uncommon, Rare, Polychrome, Foil, Holographic, Investment, Economy
 * Juggle Tag - now lasts for the rest of the Ante instead of until the end of the next round
 

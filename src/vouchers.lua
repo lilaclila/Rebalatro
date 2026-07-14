@@ -15,7 +15,7 @@ redeem = function(self, card)
 ease_ante(-card.ability.extra)
 G.GAME.round_resets.blind_ante = G.GAME.round_resets.blind_ante or G.GAME.round_resets.ante
 G.GAME.round_resets.blind_ante = G.GAME.round_resets.blind_ante - card.ability.extra
-G.GAME.round_resets.discards = G.GAME.round_resets.discards - card.ability.extra
+G.GAME.round_resets.discards = G.GAME.round_resets.discards - 2
 ease_discard(-2)
 end
 }, true)

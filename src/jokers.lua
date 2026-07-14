@@ -393,3 +393,89 @@ SMODS.Joker:take_ownership('j_scary_face', {
 }, true)
 
 SMODS.Joker:take_ownership('j_onyx_agate', { config = {extra = 8} }, true)
+
+SMODS.Joker:take_ownership('j_ring_master', {
+    loc_txt = {
+        name = 'Showman',
+        text = {
+            "{C:attention}Jokers{} and {C:attention}consumable{}",
+            "cards in your posession may",
+            "appear multiple times, and",
+	    "appear {C:attention}4X{} more frequently"
+        }
+    },
+    loc_vars = function(self, info_queue, card)
+        local showman_count = 0
+        if G.jokers and G.jokers.cards then
+            for _, v in ipairs(G.jokers.cards) do
+                if v.config.center.key == 'j_ring_master' then
+                    showman_count = showman_count + 1
+                end
+            end
+        end
+        if showman_count > 1 then
+            return {
+                main_end = {
+                    {n=G.UIT.R, config={align = "cm"}, nodes={
+                        {n=G.UIT.T, config={text="(Stacks additively)", colour=G.C.UI.TEXT_INACTIVE, scale=0.32}}
+                    }}
+                }
+            }
+        end
+    end,
+    calculate = function(self, card, context)
+        if context.modify_weights and context.pool then
+            for _, weight_table in ipairs(context.pool) do
+                local item_key = weight_table.key
+                local owned = false
+                
+                if G.jokers and G.jokers.cards then
+                    for _, held_card in ipairs(G.jokers.cards) do
+                        if held_card.config.center.key == item_key then
+                            owned = true
+                            break
+                        end
+                    end
+                end
+                
+                if not owned and G.consumeables and G.consumeables.cards then
+                    for _, held_card in ipairs(G.consumeables.cards) do
+                        if held_card.config.center.key == item_key then
+                            owned = true
+                            break
+                        end
+                    end
+                end
+                
+                if owned then
+                    if not weight_table.showman_base_weight then
+                        weight_table.showman_base_weight = weight_table.weight
+                        weight_table.weight = weight_table.weight + (weight_table.showman_base_weight * 3)
+                    else
+                        weight_table.weight = weight_table.weight + (weight_table.showman_base_weight * 4)
+                    end
+                end
+            end
+        end
+    end
+}, true)
+
+local smods_showman_ref = SMODS.showman
+function SMODS.showman(card_key)
+    if SMODS.create_card_allow_duplicates or SMODS.poll_object_allow_duplicates then return true end
+    if next(SMODS.find_card('j_ring_master')) then
+        -- check if in possession
+        if G.jokers and G.jokers.cards then
+            for _, held_card in ipairs(G.jokers.cards) do
+                if held_card.config.center.key == card_key then return true end
+            end
+        end
+        if G.consumeables and G.consumeables.cards then
+            for _, held_card in ipairs(G.consumeables.cards) do
+                if held_card.config.center.key == card_key then return true end
+            end
+        end
+        return false -- so showman doesnt allow duplicates of things you dont own
+    end
+    return false
+end
