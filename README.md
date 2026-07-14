@@ -1,4 +1,4 @@
-**THIS MOD REQUIRES STEAMODDED AND LOVELY!
+**THIS MOD REQUIRES STEAMODDED >=1827b AND LOVELY >=0.9.0!
 *code by Me, blue seal art by zebragoboom***
 
 
