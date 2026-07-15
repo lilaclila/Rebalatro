@@ -26,6 +26,7 @@ SMODS.Blind:take_ownership('bl_wheel', {
 
 SMODS.Blind:take_ownership('bl_final_leaf', {
     recalc_debuff = function(self, card, from_blind)
+        if G.GAME.blind and G.GAME.blind.disabled then return false end
         if card.area ~= G.jokers and card.ability and not card.ability.verdant_immune then
             return true
         end
@@ -61,6 +62,7 @@ SMODS.Blind:take_ownership('bl_final_heart', {
 
 SMODS.Blind:take_ownership('bl_final_bell', {
     calculate = function(self, blind, context)
+        if blind.disabled then return end
         if context.before and G.play and G.play.cards and #G.play.cards > 0 then
             local card_to_remove = pseudorandom_element(G.play.cards, pseudoseed('cerulean_bell_remove'))
             card_to_remove:highlight(false)

@@ -1,5 +1,5 @@
 [manifest]
-version = "1.5.3"
+version = "1.5.4"
 dump_lua = true
 priority = 0
 
@@ -135,41 +135,56 @@ match_indent = true
 [[patches]]
 [patches.pattern]
 target = "card.lua"
+pattern = "local card_type = 'Planet'"
+position = "before"
+payload = "if (self.ability.blue_seal_calc_triggers or self.ability.blue_seal_triggers or 0) >= 3 then return ret end"
+match_indent = true
+
+[[patches]]
+[patches.pattern]
+target = "card.lua"
 pattern = '''
         card_eval_status_text(self, 'extra', nil, nil, nil, {message = localize('k_plus_planet'), colour = G.C.SECONDARY_SET.Planet})
 '''
 position = "at"
 payload = '''
-        local eval_key = tostring(self.unique_val) .. (self.repetition_trigger and tostring(self.repetition_trigger) or "base")
-        context.blue_seal_evals = context.blue_seal_evals or {}
         local msg = localize('k_plus_planet')
-        if not context.blue_seal_evals[eval_key] then
-            print('BLUE SEAL TRIGGERED! CARD:', self.unique_val, 'EVAL_KEY:', eval_key, 'TRIGGERS BEFORE:', self.ability.blue_seal_triggers)
-            context.blue_seal_evals[eval_key] = true
-            self.ability.blue_seal_triggers = (self.ability.blue_seal_triggers or 0) + 1
-            print('TRIGGERS AFTER:', self.ability.blue_seal_triggers)
-            if self.ability.blue_seal_triggers >= 3 then
-                self.ability.blue_seal_triggers = 0
-                G.shared_seals['Scraped'] = G.shared_seals['Scraped'] or G.shared_seals['Blue']
-                G.P_SEALS['Scraped'] = G.P_SEALS['Scraped'] or G.P_SEALS['Blue']
-                self.seal = 'Scraped'
-                msg = "Scraped!"
-                G.E_MANAGER:add_event(Event({
-                    trigger = 'after',
-                    delay = 0.1,
-                    func = function()
-                        self:set_seal(nil, true)
-                        return true
-                    end
-                }))
+        self.ability.blue_seal_calc_triggers = (self.ability.blue_seal_calc_triggers or self.ability.blue_seal_triggers or 0) + 1
+        local target_triggers = self.ability.blue_seal_calc_triggers
+        
+        G.E_MANAGER:add_event(Event({
+            trigger = 'before',
+            delay = 0,
+            func = function()
+                self.ability.blue_seal_triggers = target_triggers
+                self.ability.blue_seal_calc_triggers = nil
+                return true
             end
-            card_eval_status_text(self, 'extra', nil, nil, nil, {message = msg, colour = G.C.SECONDARY_SET.Planet})
+        }))
+        
+        if self.ability.blue_seal_calc_triggers >= 3 then
+            self.ability.blue_seal_calc_triggers = 3
+            G.shared_seals['Scraped'] = G.shared_seals['Scraped'] or G.shared_seals['Blue']
+            G.P_SEALS['Scraped'] = G.P_SEALS['Scraped'] or G.P_SEALS['Blue']
+            msg = "Scraped!"
+            G.E_MANAGER:add_event(Event({
+                trigger = 'after',
+                delay = 0.1,
+                func = function()
+                    self.seal = 'Scraped'
+                    self.ability.blue_seal_triggers = 0
+                    self.ability.blue_seal_calc_triggers = nil
+                    self:set_seal(nil, true)
+                    return true
+                end
+            }))
         end
-        ret.effect = true
-        ret.pre_func = function() end'''
+        card_eval_status_text(self, 'extra', nil, nil, nil, {message = msg, colour = G.C.SECONDARY_SET.Planet})
+'''
 match_indent = true
 
-[[patches]] # black hole UI change
+# black hole UI change
+[[patches]] 
 [patches.pattern]
 target = "card.lua"
 pattern = "update_hand_text({sound = 'button', volume = 0.7, pitch = 0.9, delay = 0}, {level='+1'})"
@@ -177,22 +192,14 @@ position = "at"
 payload = "update_hand_text({sound = 'button', volume = 0.7, pitch = 0.9, delay = 0}, {level='+3'})"
 match_indent = true
 
-[[patches]] # black hole level change
+# black hole level change
+[[patches]] 
 [patches.pattern]
 target = "card.lua"
 pattern = "level_up_hand(self, k, true)"
 position = "at"
 payload = "level_up_hand(self, k, true, 3)"
 match_indent = true
-
-[[patches]] # changes baron to k+q
-[patches.pattern]
-target = "card.lua"
-pattern = "if self.ability.name == 'Baron' and\n                        context.other_card:get_id() == 13 then"
-position = "at"
-payload = "if self.ability.name == 'Baron' and (context.other_card:get_id() == 13 or context.other_card:get_id() == 12) then"
-match_indent = true
-
 
 # wilds cannot be debuffed
 [[patches]]
@@ -286,14 +293,18 @@ target = "card.lua"
 pattern = "function Card:update(dt)"
 position = "after"
 payload = '''
-    if G.jokers and self.area == G.jokers and G.GAME and G.GAME.blind and G.GAME.blind.name == 'Crimson Heart' and not G.GAME.blind.disabled then
-        local rightmost = false
-        local num = #G.jokers.cards
-        if self == G.jokers.cards[num] or (num > 1 and self == G.jokers.cards[num - 1]) then
-            rightmost = true
-        end
-        if self.debuff ~= rightmost then
-            self:set_debuff(rightmost)
+    if G.jokers and self.area == G.jokers and G.GAME and G.GAME.blind and G.GAME.blind.name == 'Crimson Heart' then
+        if not G.GAME.blind.disabled then
+            local rightmost = false
+            local num = #G.jokers.cards
+            if self == G.jokers.cards[num] or (num > 1 and self == G.jokers.cards[num - 1]) then
+                rightmost = true
+            end
+            if self.debuff ~= rightmost then
+                self:set_debuff(rightmost)
+            end
+        elseif self.debuff then
+            self:set_debuff(false)
         end
     end
 '''
@@ -488,7 +499,8 @@ payload = '''
 '''
 match_indent = true
 
-[[patches]] # illusion at least 1 guaranteed
+# illusion at least 1 guaranteed
+[[patches]] 
 [patches.regex]
 target = 'card.lua'
 pattern = '''(?s)(?<indent>[\t ]*)elseif self\.ability\.name:find\('Standard'\) then.*?[\n\t ]*elseif self\.ability\.name:find\('Buffoon'\) then'''
@@ -550,7 +562,6 @@ payload = '''                if #self.cards > 1 then
 
 times = 1
 match_indent = true
-
 
 
 # blue stake boss rush, starting at ante 5

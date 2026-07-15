@@ -36,7 +36,7 @@ Here is a list of all the changes I have made in this mod (that i remember);
 * Flower Pot - triggers if there are 3 or more unique suits among all scoring cards, instead of all 4
 * Yorick - requires 51 discards to scale, instead of 23
 * Faceless Joker - pays out $4 when 3 face cards are discarded, instead of $5
-* Baron - held in hand Kings and Queens give X2 Mult, instead of Kings only and being 1.5X
+* Baron - 2X instead of 1.5X
 * Castle - gives +2 Chips per discarded card of \[suit], instead of +3
 * Space Joker - has a 1 in 3 chance to upgrade the played poker hand, was 1 in 4
 * Loyalty Card - X4 Mult every 5 hands, instead of every 6 hands

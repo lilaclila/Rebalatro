@@ -158,14 +158,6 @@
                     "cards with a unique {C:attention}suit{}"
                 ]
             },
-            "j_baron": {
-                "name": "Baron",
-                "text": [
-                    "{C:attention}Kings{} and {C:attention}Queens{}",
-                    "held in hand",
-                    "give {X:mult,C:white} X#1# {} Mult"
-                ]
-            },
             "j_castle": {
                 "name": "Castle",
                 "text": [

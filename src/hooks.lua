@@ -102,7 +102,7 @@ function Game:update(dt)
             end
         end
 
-        if G.GAME.round_resets.ante % 8 == 0 then
+        if G.GAME.round_resets.ante % 8 == 0 and (G.GAME.stake or 1) >= 5 then
             local current_big = G.GAME.round_resets.blind_choices and G.GAME.round_resets.blind_choices.Big
             local is_showdown = current_big and G.P_BLINDS[current_big] and G.P_BLINDS[current_big].boss and G.P_BLINDS[current_big].boss.showdown
             if current_big == 'bl_big' or not is_showdown then
@@ -183,6 +183,11 @@ end
 if Card and Card.calculate_joker then
     local _calculate_joker = Card.calculate_joker
     function Card:calculate_joker(context)
+	-- turtle bean fix
+        if self.debuff and context.end_of_round and self.ability and self.ability.name == 'Turtle Bean' then
+            return nil
+        end
+
         -- glass joker fix
         if self.ability and self.ability.name == 'Glass Joker' then
             if context.using_consumeable and context.consumeable and context.consumeable.ability.name == 'The Hanged Man' then
