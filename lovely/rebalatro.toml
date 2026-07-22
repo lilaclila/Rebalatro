@@ -1,5 +1,5 @@
 [manifest]
-version = "1.5.4"
+version = "1.5.5"
 dump_lua = true
 priority = 0
 
@@ -1015,7 +1015,7 @@ pattern = "self.chip_text = number_format(self.chips)"
 position = "before"
 match_indent = true
 payload = '''
-if self.boss and G.GAME.blind_on_deck == 'Big' then
+if self.config and self.config.blind and self.config.blind.boss and G.P_BLINDS[G.GAME.round_resets.blind_choices.Big] and self.config.blind.name == G.P_BLINDS[G.GAME.round_resets.blind_choices.Big].name then
     self.chips = self.chips * 0.75
 end
 '''

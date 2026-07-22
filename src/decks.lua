@@ -53,3 +53,7 @@ SMODS.Back:take_ownership('b_ghost', {
         }))
     end
 }, true)
+
+SMODS.Back:take_ownership('b_green', {
+    config = {extra_hand_bonus = 3, extra_discard_bonus = 2, interest_cap = 0, no_interest = false}
+}, true)
