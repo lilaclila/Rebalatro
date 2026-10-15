@@ -130,7 +130,7 @@ Here is a list of all the changes I have made in this mod (that i remember);
 * Voucher Tag - voucher added by this tag is also free
 * Ethereal Tag - Now opens a free Jumbo Spectral Pack
 * Uncommon, Rare, Polychrome, Negative, Holographic, and Foil Tag - The Joker spawned by these tags will now be stickerless (no Eternal, Rental, or Perishable)
-* Polychrome, Negative, Holographic, and Foil Tag - also be applies to Jokers in Buffoon packs
+* Polychrome, Negative, Holographic, and Foil Tag - also applies to Jokers in Buffoon packs
 * Investment Tag - Now $20, was $25. cannot appear after ante 2
 * Only the following tags can appear before Ante 2: Voucher, Coupon, Uncommon, Rare, Polychrome, Foil, Holographic, Investment, Economy
 * Juggle Tag - now lasts for the rest of the Ante instead of until the end of the next round
